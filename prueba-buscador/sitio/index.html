@@ -1,8 +1,36 @@
 <!doctype html>
-<html lang="es"><meta charset="utf-8"><title>Portal de Puerto Claro</title>
-<h1>Portal ficticio de Puerto Claro</h1>
-<p><a href="biblioteca.html">Biblioteca de Puerto Claro</a></p>
-<p><a href="noticias/taller.html">Taller de lectura</a></p>
-<p><a href="transporte.html">Transporte de Puerto Claro</a></p>
-<p><a href="presupuesto.html">Presupuesto cultural 2026</a></p>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WikiAI · Puerto Claro</title>
+  <link rel="stylesheet" href="busqueda.css">
+  <script src="busqueda.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="collection">Colección de prueba · Puerto Claro</p>
+      <h1>WikiAI</h1>
+    </header>
+    <form role="search">
+      <label for="consulta">Buscar en los documentos</label>
+      <div class="search">
+        <input id="consulta" name="q" type="search" placeholder="Ej. horario de la biblioteca" required>
+        <button>Buscar</button>
+      </div>
+    </form>
+    <p id="estado" role="status"></p>
+    <ul id="resultados"></ul>
+    <details>
+      <summary>Ver los cuatro documentos</summary>
+      <ul>
+        <li><a href="biblioteca.html">Biblioteca de Puerto Claro</a></li>
+        <li><a href="noticias/taller.html">Taller de lectura</a></li>
+        <li><a href="transporte.html">Transporte de Puerto Claro</a></li>
+        <li><a href="presupuesto.html">Presupuesto cultural 2026</a></li>
+      </ul>
+    </details>
+  </main>
+</body>
 </html>

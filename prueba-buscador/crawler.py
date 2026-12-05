@@ -89,6 +89,7 @@ def main():
     parser.add_argument("--db", default=":memory:")
     parser.add_argument("--query")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--export", type=Path)
     args = parser.parse_args()
     with sqlite3.connect(args.db) as db:
         rebuild(db)
@@ -103,6 +104,10 @@ def main():
                 if missing:
                     raise SystemExit(f"Missing sources for {case['pregunta']}: {sorted(missing)}")
                 print(f"OK {case['pregunta']}")
+        if args.export:
+            rows = db.execute("SELECT url, title, body FROM pages WHERE url != '/index.html' ORDER BY url")
+            documents = [dict(url=url.lstrip("/"), title=title, text=body) for url, title, body in rows]
+            args.export.write_text(json.dumps(documents, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if args.query is not None:
             print(json.dumps(search(db, args.query), ensure_ascii=False))
 

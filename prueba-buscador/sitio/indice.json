@@ -1,0 +1,22 @@
+[
+  {
+    "url": "biblioteca.html",
+    "title": "Biblioteca de Puerto Claro",
+    "text": "Biblioteca de Puerto Claro La Biblioteca Municipal abre de lunes a viernes de 8:00 a 17:00. El préstamo de libros dura 14 días."
+  },
+  {
+    "url": "noticias/taller.html",
+    "title": "Taller de lectura",
+    "text": "Taller de lectura El taller empieza el 15 de junio de 2026 a las 10:00 en la Biblioteca Municipal. La inscripción es gratuita."
+  },
+  {
+    "url": "presupuesto.html",
+    "title": "Presupuesto cultural 2026",
+    "text": "Presupuesto cultural 2026 El programa de lectura recibió 2 400 000 colones. El informe no detalla el costo del taller de junio."
+  },
+  {
+    "url": "transporte.html",
+    "title": "Transporte de Puerto Claro",
+    "text": "Transporte de Puerto Claro La ruta 4 conecta la biblioteca con la terminal. El último autobús sale de la terminal a las 19:30."
+  }
+]

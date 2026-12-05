@@ -1,0 +1,16 @@
+:root { font-family: system-ui, sans-serif; color: #152925; background: #f6faf8; }
+body { margin: 0; }
+main { width: min(42rem, calc(100% - 2rem)); margin: clamp(3rem, 12vh, 8rem) auto; }
+.collection { color: #365e52; }
+h1 { font-size: clamp(3rem, 9vw, 5rem); margin: .1em 0 .45em; letter-spacing: -.065em; }
+label { display: block; font-weight: 600; margin-bottom: .5rem; }
+.search { display: flex; gap: .5rem; }
+input, button { font: inherit; border-radius: .5rem; padding: .85rem; }
+input { min-width: 0; flex: 1; border: 1px solid #67877c; }
+button { border: 1px solid #175446; background: #175446; color: white; cursor: pointer; }
+a { color: #15584a; }
+#resultados { list-style: none; padding: 0; }
+#resultados li { border-top: 1px solid #cbded7; padding: 1rem 0; }
+#resultados a { font-weight: 700; font-size: 1.15rem; }
+#resultados p { margin: .35rem 0 0; }
+summary { cursor: pointer; }
