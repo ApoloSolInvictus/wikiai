@@ -69,7 +69,7 @@ def rebuild(db):
     with db:
         db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS pages USING fts5(url UNINDEXED, title, body)")
         db.execute("DELETE FROM pages")
-        db.executemany("INSERT INTO pages VALUES (?, ?, ?)", crawl(BASE / "sitio"))
+        db.executemany("INSERT INTO pages VALUES (?, ?, ?)", crawl(BASE))
 
 
 def search(db, question, limit=4):
