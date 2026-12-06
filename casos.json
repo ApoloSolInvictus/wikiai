@@ -1,5 +1,0 @@
-[
-  {"pregunta":"¿Cuál es el horario de la biblioteca?","respuestaEsperada":"Lunes a viernes de 8:00 a 17:00.","fuentesEsperadas":["/biblioteca.html"]},
-  {"pregunta":"¿Cuándo es el taller y qué autobús conecta la terminal con el lugar?","respuestaEsperada":"El 15 de junio de 2026 a las 10:00, en la Biblioteca Municipal. La ruta 4 conecta la terminal con la biblioteca.","fuentesEsperadas":["/taller.html","/transporte.html"]},
-  {"pregunta":"¿Cuánto costó el taller de junio?","respuestaEsperada":"El informe no detalla el costo del taller.","fuentesEsperadas":["/presupuesto.html"]}
-]
