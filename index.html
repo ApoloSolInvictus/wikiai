@@ -26,6 +26,7 @@
     <div class="modes" role="group" aria-label="Modo de consulta">
       <button type="button" aria-controls="modo-buscar" aria-pressed="true">Buscar documentos</button>
       <button type="button" aria-controls="modo-chat" aria-pressed="false">Preguntar a WikiAI</button>
+      <button type="button" aria-controls="modo-web" aria-pressed="false">Buscar en WikiLeaks</button>
     </div>
 
     <section id="modo-buscar" aria-label="Buscar documentos">
@@ -47,7 +48,7 @@
     </section>
 
     <section id="modo-chat" aria-label="Preguntar a WikiAI" hidden>
-      <form id="chat">
+      <form id="chat" data-chat>
         <label class="sr-only" for="pregunta">Pregunta para WikiAI</label>
         <div class="query">
           <input id="pregunta" name="question" placeholder="¿Qué fallo retrasó el CAFTA?" maxlength="500" required>
@@ -56,7 +57,21 @@
       </form>
       <div class="answer">
         <p id="respuesta" role="status"></p>
-        <ul id="fuentes" aria-label="Fuentes de la respuesta"></ul>
+        <ul id="fuentes" class="sources" aria-label="Fuentes de la respuesta"></ul>
+      </div>
+    </section>
+
+    <section id="modo-web" aria-label="Buscar en WikiLeaks" hidden>
+      <form data-chat data-mode="wikileaks">
+        <label class="sr-only" for="consulta-web">Buscar en WikiLeaks</label>
+        <div class="query">
+          <input id="consulta-web" name="question" placeholder="Tema o número de cable" maxlength="500" required>
+          <button class="action">Buscar</button>
+        </div>
+      </form>
+      <div class="answer">
+        <p role="status"></p>
+        <ul class="sources" aria-label="Fuentes de WikiLeaks"></ul>
       </div>
     </section>
 

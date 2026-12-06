@@ -112,17 +112,17 @@ h1 {
 .suggestions button { border-color: var(--line); font-weight: 550; }
 .status { margin: 1.5rem 0 .55rem; color: var(--muted); font-size: .9rem; }
 .status:empty, .results:empty, .answer:has(p:empty) { display: none; }
-.results, #fuentes { list-style: none; padding: 0; }
+.results, .sources { list-style: none; padding: 0; }
 .results { margin: 0; }
 .results li { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 .results a { font-size: 1.15rem; font-weight: 720; text-underline-offset: .18em; }
 .results p { margin: .4rem 0 0; line-height: 1.55; }
 .results .metadata { margin: 0 0 .35rem; color: var(--muted); font-size: .85rem; }
 .answer { margin-top: 1rem; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); }
-#respuesta { margin: 0; line-height: 1.6; white-space: pre-line; }
-#fuentes { display: grid; gap: .35rem; margin: .8rem 0 0; }
-#fuentes:empty { display: none; }
-#fuentes a { font-size: .9rem; text-underline-offset: .2em; }
+.answer p { margin: 0; line-height: 1.6; white-space: pre-line; }
+.sources { display: grid; gap: .35rem; margin: .8rem 0 0; }
+.sources:empty { display: none; }
+.sources a { font-size: .9rem; text-underline-offset: .2em; }
 footer { margin-top: 2.8rem; padding-top: .9rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
 footer summary { cursor: pointer; }
 footer li { margin: .35rem 0; }
