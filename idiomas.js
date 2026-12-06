@@ -1,4 +1,4 @@
-const uiKeys = ["archive","scope","title","description","web","search","query","related","language","pendingWeb","noSources","noExact","unavailable","emptyQuestion"];
+const uiKeys = ["archive","scope","title","description","web","search","query","related","language","pendingWeb","noSources","noExact","unavailable","emptyQuestion","listen","synthetic","generatingAudio","audioError"];
 const uiWords = {
   "es": [
     "Archivo de WikiLeaks ↗",
@@ -14,7 +14,11 @@ const uiWords = {
     "No se encontró el documento ni una fuente relacionada en WikiLeaks.",
     "No se verificó una coincidencia exacta. Consulta los documentos relacionados.",
     "La consulta no está disponible en este momento.",
-    "Escribe una pregunta."
+    "Escribe una pregunta.",
+    "Escuchar resumen",
+    "Voz generada por IA",
+    "Generando audio…",
+    "No se pudo generar el audio. Intenta de nuevo."
   ],
   "en": [
     "WikiLeaks archive ↗",
@@ -30,7 +34,11 @@ const uiWords = {
     "No matching or related source was found on WikiLeaks.",
     "No exact match was verified. See the related documents.",
     "The request is unavailable right now.",
-    "Enter a question."
+    "Enter a question.",
+    "Listen to summary",
+    "AI-generated voice",
+    "Generating audio…",
+    "Audio could not be generated. Try again."
   ],
   "pt": [
     "Arquivo do WikiLeaks ↗",
@@ -46,7 +54,11 @@ const uiWords = {
     "Nenhuma fonte correspondente ou relacionada foi encontrada no WikiLeaks.",
     "Nenhuma correspondência exata foi confirmada. Veja os documentos relacionados.",
     "A consulta está indisponível no momento.",
-    "Digite uma pergunta."
+    "Digite uma pergunta.",
+    "Ouvir resumo",
+    "Voz gerada por IA",
+    "Gerando áudio…",
+    "Não foi possível gerar o áudio. Tente novamente."
   ],
   "fr": [
     "Archives de WikiLeaks ↗",
@@ -62,7 +74,11 @@ const uiWords = {
     "Aucune source correspondante ou connexe sur WikiLeaks.",
     "Aucune correspondance exacte vérifiée. Consultez les documents connexes.",
     "La recherche est momentanément indisponible.",
-    "Saisissez une question."
+    "Saisissez une question.",
+    "Écouter le résumé",
+    "Voix générée par IA",
+    "Génération de l’audio…",
+    "Impossible de générer l’audio. Réessayez."
   ],
   "de": [
     "WikiLeaks-Archiv ↗",
@@ -78,7 +94,11 @@ const uiWords = {
     "Keine passende oder verwandte Quelle auf WikiLeaks gefunden.",
     "Keine genaue Übereinstimmung bestätigt. Sieh dir verwandte Dokumente an.",
     "Die Suche ist derzeit nicht verfügbar.",
-    "Gib eine Frage ein."
+    "Gib eine Frage ein.",
+    "Zusammenfassung anhören",
+    "KI-generierte Stimme",
+    "Audio wird erstellt…",
+    "Audio konnte nicht erstellt werden. Versuche es erneut."
   ],
   "it": [
     "Archivio WikiLeaks ↗",
@@ -94,7 +114,11 @@ const uiWords = {
     "Nessuna fonte corrispondente o correlata su WikiLeaks.",
     "Nessuna corrispondenza esatta verificata. Consulta i documenti correlati.",
     "La ricerca non è disponibile al momento.",
-    "Scrivi una domanda."
+    "Scrivi una domanda.",
+    "Ascolta il riepilogo",
+    "Voce generata dall’IA",
+    "Generazione audio…",
+    "Impossibile generare l’audio. Riprova."
   ],
   "ar": [
     "أرشيف ويكيليكس ↗",
@@ -110,7 +134,11 @@ const uiWords = {
     "لم يُعثر على مصدر مطابق أو ذي صلة في ويكيليكس.",
     "لم يُتحقق من تطابق تام. راجع الوثائق ذات الصلة.",
     "البحث غير متاح حاليًا.",
-    "اكتب سؤالًا."
+    "اكتب سؤالًا.",
+    "استمع إلى الملخص",
+    "صوت مولّد بالذكاء الاصطناعي",
+    "جارٍ إنشاء الصوت…",
+    "تعذّر إنشاء الصوت. حاول مرة أخرى."
   ],
   "zh": [
     "维基解密档案 ↗",
@@ -126,7 +154,11 @@ const uiWords = {
     "未在维基解密找到匹配或相关的来源。",
     "未核实完全匹配的结果，请查看相关文件。",
     "查询暂时不可用。",
-    "请输入问题。"
+    "请输入问题。",
+    "收听摘要",
+    "AI 生成语音",
+    "正在生成音频…",
+    "无法生成音频，请重试。"
   ]
 };
 const languageSelector = document.querySelector('#idioma');

@@ -43,6 +43,12 @@
       </form>
       <div class="answer">
         <p role="status"></p>
+        <div class="narration" hidden>
+          <button type="button" class="action" data-i18n="listen">Escuchar resumen</button>
+          <span class="voice-note" data-i18n="synthetic">Voz generada por IA</span>
+          <span class="audio-status" role="status"></span>
+          <audio controls preload="none" hidden></audio>
+        </div>
         <h2 class="related-heading" data-i18n="related" hidden>Documentos relacionados</h2>
         <ul class="sources" aria-label="Fuentes de WikiLeaks"></ul>
       </div>

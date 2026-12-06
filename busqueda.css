@@ -120,3 +120,8 @@ h1 {
   .query input { padding-inline: .35rem; }
   .action { padding-inline: .65rem; }
 }
+
+.narration { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.narration button { font-size: .85rem; }
+.voice-note, .audio-status { color: var(--muted); font-size: .825rem; }
+.narration audio { width: 100%; }

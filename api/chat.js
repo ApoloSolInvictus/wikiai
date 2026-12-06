@@ -1,3 +1,5 @@
+const { createAudioTicket } = require('../audio-ticket');
+
 function wikiCitations(parts) {
   const citations = new Map();
   for (const part of parts) {
@@ -75,10 +77,17 @@ module.exports = async function handler(req, res) {
     const missingCable = cableIds.some(id => !sources.some(source =>
       new URL(source.url).pathname.toLowerCase().endsWith('/' + id.toLowerCase() + '.html')
     ));
+    const result = marker ? output.slice(marker[0].length).trim() : output;
+    const urls = new Set(sources.map(source => source.url));
+    const answer = missingCable && kind !== 'RELATED' ? '' : result.replace(
+      /\s*\(\[[^\]\n]+\]\((https:\/\/[^\s)]+)\)\)/g,
+      (citation, url) => urls.has(url) ? '' : citation
+    );
     return res.status(200).json({
-      answer: missingCable && kind !== 'RELATED' ? '' : (marker ? output.slice(marker[0].length).trim() : output),
+      answer,
       sources,
-      related: kind === 'RELATED' || missingCable
+      related: kind === 'RELATED' || missingCable,
+      audioTicket: answer && answer.length <= 5000 ? createAudioTicket(key, answer) : undefined
     });
   } catch (error) {
     console.error('Chat request failed:', error.name);
