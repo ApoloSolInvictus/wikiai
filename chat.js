@@ -9,6 +9,8 @@ for (const chatForm of document.querySelectorAll('[data-chat]')) {
     event.preventDefault();
     const question = questionInput.value.trim();
     citations.replaceChildren();
+    const relatedHeading = chatForm.parentElement.querySelector('.related-heading');
+    if (relatedHeading) relatedHeading.hidden = true;
     if (!question) {
       reply.textContent = 'Escribe una pregunta.';
       return;
@@ -30,7 +32,8 @@ for (const chatForm of document.querySelectorAll('[data-chat]')) {
       const answer = mode === 'wikileaks'
         ? data.answer.replace(/\s*\(\[[^\]\n]+\]\((https:\/\/[^\s)]+)\)\)/g, (citation, url) => urls.has(url) ? '' : citation)
         : data.answer;
-      reply.textContent = data.noSources ? 'La búsqueda no encontró fuentes de WikiLeaks para esta consulta.' : answer;
+      reply.textContent = data.noSources ? 'No se encontró el documento ni una fuente relacionada en WikiLeaks.' : (answer || 'No se verificó una coincidencia exacta. Puedes consultar estos documentos relacionados.');
+      if (relatedHeading) relatedHeading.hidden = !data.related;
       for (const source of data.sources) {
         const item = document.createElement('li');
         const link = document.createElement('a');
