@@ -26,7 +26,11 @@ for (const chatForm of document.querySelectorAll('[data-chat]')) {
         reply.textContent = data.error || 'La consulta no está disponible en este momento.';
         return;
       }
-      reply.textContent = data.noSources ? 'La búsqueda no encontró fuentes de WikiLeaks para esta consulta.' : data.answer;
+      const urls = new Set(data.sources.map(source => source.url));
+      const answer = mode === 'wikileaks'
+        ? data.answer.replace(/\s*\(\[[^\]\n]+\]\((https:\/\/[^\s)]+)\)\)/g, (citation, url) => urls.has(url) ? '' : citation)
+        : data.answer;
+      reply.textContent = data.noSources ? 'La búsqueda no encontró fuentes de WikiLeaks para esta consulta.' : answer;
       for (const source of data.sources) {
         const item = document.createElement('li');
         const link = document.createElement('a');
