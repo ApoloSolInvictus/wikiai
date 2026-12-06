@@ -3,7 +3,6 @@ for (const chatForm of document.querySelectorAll('[data-chat]')) {
   const reply = chatForm.parentElement.querySelector('[role="status"]');
   const citations = chatForm.parentElement.querySelector('.sources');
   const askButton = chatForm.querySelector('button');
-  const mode = chatForm.dataset.mode;
 
   chatForm.addEventListener('submit', async event => {
     event.preventDefault();
@@ -16,12 +15,12 @@ for (const chatForm of document.querySelectorAll('[data-chat]')) {
       return;
     }
     askButton.disabled = true;
-    reply.textContent = mode === 'wikileaks' ? wikiText('pendingWeb') : wikiText('pendingChat');
+    reply.textContent = wikiText('pendingWeb');
     try {
       const response = await fetch('./api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question, mode })
+        body: JSON.stringify({ question })
       });
       const data = await response.json();
       if (!response.ok) {
@@ -29,9 +28,9 @@ for (const chatForm of document.querySelectorAll('[data-chat]')) {
         return;
       }
       const urls = new Set(data.sources.map(source => source.url));
-      const answer = mode === 'wikileaks'
+      const answer = data.answer
         ? data.answer.replace(/\s*\(\[[^\]\n]+\]\((https:\/\/[^\s)]+)\)\)/g, (citation, url) => urls.has(url) ? '' : citation)
-        : data.answer;
+        : '';
       reply.textContent = data.noSources ? wikiText('noSources') : (answer || wikiText('noExact'));
       if (relatedHeading) relatedHeading.hidden = !data.related;
       for (const source of data.sources) {

@@ -7,10 +7,7 @@
   <title>WikiAI · Buscador documental</title>
   <link rel="stylesheet" href="busqueda.css">
   <script src="idiomas.js" defer></script>
-  <script src="buscar.js" defer></script>
-  <script src="busqueda.js" defer></script>
   <script src="chat.js" defer></script>
-  <script src="interfaz.js" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -36,46 +33,8 @@
       <p class="description" data-i18n="description">Busca por tema, país o documento. Lee un resumen y abre las fuentes originales.</p>
     </section>
 
-    <div class="modes" role="group" aria-label="Modo de consulta" data-i18n-label="mode">
-      <button type="button" aria-controls="modo-web" aria-pressed="true" data-i18n="web">Buscar en WikiLeaks</button>
-      <button type="button" aria-controls="modo-buscar" aria-pressed="false" data-i18n="local">Colección Costa Rica</button>
-      <button type="button" aria-controls="modo-chat" aria-pressed="false" data-i18n="ask">Consultar la colección</button>
-    </div>
-
-    <section id="modo-buscar" aria-label="Buscar documentos" data-i18n-label="local" hidden>
-      <form id="buscador" role="search">
-        <label class="sr-only" for="consulta" data-i18n="local">Buscar en los documentos</label>
-        <div class="query">
-          <input id="consulta" name="q" type="search" placeholder="Tema, país o número de cable" data-i18n-placeholder="query" required>
-          <button class="action" data-i18n="search">Buscar</button>
-        </div>
-      </form>
-      <div class="suggestions" aria-label="Búsquedas sugeridas">
-        <span data-i18n="try">Prueba</span>
-        <button type="button" data-query="CAFTA">CAFTA</button>
-        <button type="button" data-query="Costa Rica China">Costa Rica y China</button>
-        <button type="button" data-query="08SANJOSE745_a">08SANJOSE745_a</button>
-      </div>
-      <p id="estado" class="status" role="status"></p>
-      <ul id="resultados" class="results"></ul>
-    </section>
-
-    <section id="modo-chat" aria-label="Preguntar a WikiAI" data-i18n-label="ask" hidden>
-      <form id="chat" data-chat>
-        <label class="sr-only" for="pregunta" data-i18n="ask">Pregunta para WikiAI</label>
-        <div class="query">
-          <input id="pregunta" name="question" placeholder="Escribe tu pregunta" data-i18n-placeholder="question" maxlength="500" required>
-          <button class="action" data-i18n="submitQuestion">Preguntar</button>
-        </div>
-      </form>
-      <div class="answer">
-        <p id="respuesta" role="status"></p>
-        <ul id="fuentes" class="sources" aria-label="Fuentes de la respuesta"></ul>
-      </div>
-    </section>
-
-    <section id="modo-web" aria-label="Buscar en WikiLeaks" data-i18n-label="web">
-      <form data-chat data-mode="wikileaks">
+    <section id="busqueda-web" aria-label="Buscar en WikiLeaks" data-i18n-label="web">
+      <form data-chat>
         <label class="sr-only" for="consulta-web" data-i18n="web">Buscar en WikiLeaks</label>
         <div class="query">
           <input id="consulta-web" name="question" placeholder="Tema, país o número de documento" data-i18n-placeholder="query" maxlength="500" required>

@@ -65,19 +65,6 @@ h1 {
   line-height: 1.55;
 }
 
-.modes { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .65rem; }
-.modes button, .suggestions button {
-  padding: .45rem .7rem;
-  border: 1px solid transparent;
-  border-radius: .45rem;
-  color: var(--accent);
-  background: transparent;
-  font-size: .875rem;
-  font-weight: 650;
-}
-.modes button[aria-pressed="true"] { background: #e4ece3; border-color: #c6d7ca; }
-.modes button:hover, .suggestions button:hover { background: #eaf0e8; }
-
 .query {
   display: flex;
   gap: .4rem;
@@ -109,17 +96,8 @@ h1 {
 }
 .action:hover:not(:disabled) { background: #153c2e; }
 
-.suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-top: .8rem; }
-.suggestions span { color: var(--muted); font-size: .85rem; }
-.suggestions button { border-color: var(--line); font-weight: 550; }
-.status { margin: 1.5rem 0 .55rem; color: var(--muted); font-size: .9rem; }
-.status:empty, .results:empty, .answer:has(p:empty) { display: none; }
-.results, .sources { list-style: none; padding: 0; }
-.results { margin: 0; }
-.results li { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
-.results a { font-size: 1.15rem; font-weight: 720; text-underline-offset: .18em; }
-.results p { margin: .4rem 0 0; line-height: 1.55; }
-.results .metadata { margin: 0 0 .35rem; color: var(--muted); font-size: .85rem; }
+.answer:has(p:empty) { display: none; }
+.sources { list-style: none; padding: 0; }
 .answer { margin-top: 1rem; padding: 1rem 1.15rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); }
 .answer p { margin: 0; line-height: 1.6; white-space: pre-line; }
 .sources { display: grid; gap: .35rem; margin: .8rem 0 0; }
