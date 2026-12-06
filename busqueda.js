@@ -43,7 +43,13 @@ form.addEventListener('submit', async event => {
       link.href = match.url;
       link.textContent = match.title;
       snippet.textContent = match.text;
-      item.append(link, snippet);
+      item.append(link);
+      if (match.collection) {
+        const metadata = document.createElement('p');
+        metadata.textContent = match.collection + ' · ' + match.date + ' · Resumen';
+        item.append(metadata);
+      }
+      item.append(snippet);
       results.append(item);
     }
     status.textContent = matches.length
