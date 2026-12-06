@@ -9,11 +9,11 @@ form.addEventListener('submit', async event => {
   const query = input.value.trim();
   results.replaceChildren();
   if (!query) {
-    status.textContent = 'Escribe una consulta.';
+    status.textContent = wikiText('emptyQuestion');
     return;
   }
   form.querySelector('button').disabled = true;
-  status.textContent = 'Buscando…';
+  status.textContent = wikiText('pendingChat');
   try {
     if (!index) {
       const response = await fetch('./indice.json');
@@ -38,10 +38,10 @@ form.addEventListener('submit', async event => {
       results.append(item);
     }
     status.textContent = matches.length
-      ? `${matches.length} ${matches.length === 1 ? 'resultado' : 'resultados'}`
-      : 'No encontramos documentos para esa búsqueda.';
+      ? wikiText('results').replace('{n}', matches.length)
+      : wikiText('noResults');
   } catch {
-    status.textContent = 'El índice no está disponible. Intenta de nuevo.';
+    status.textContent = wikiText('unavailable');
   } finally {
     form.querySelector('button').disabled = false;
   }

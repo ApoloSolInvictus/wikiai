@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Busca documentos de WikiLeaks PlusD sobre Costa Rica y consulta sus fuentes originales.">
+  <meta name="description" content="Busca publicaciones de WikiLeaks y consulta sus fuentes originales.">
   <title>WikiAI · Buscador documental</title>
   <link rel="stylesheet" href="busqueda.css">
+  <script src="idiomas.js" defer></script>
   <script src="buscar.js" defer></script>
   <script src="busqueda.js" defer></script>
   <script src="chat.js" defer></script>
@@ -14,31 +15,43 @@
 <body>
   <header class="masthead">
     <a class="brand" href="./" aria-label="WikiAI, inicio">Wiki<span>AI</span></a>
-    <a class="collection" href="https://wikileaks.org/plusd/">Colección PlusD ↗</a>
+    <div class="header-tools">
+      <a class="collection" href="https://wikileaks.org/" data-i18n="archive">Archivo de WikiLeaks ↗</a>
+      <select id="idioma" aria-label="Idioma de la interfaz">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+        <option value="pt">Português</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="ar">العربية</option>
+        <option value="zh">中文</option>
+      </select>
+    </div>
   </header>
   <main>
     <section class="intro" aria-labelledby="titulo">
-      <p class="scope">Archivo diplomático · Costa Rica</p>
-      <h1 id="titulo">Busca en los cables diplomáticos</h1>
-      <p class="description">Explora una muestra de WikiLeaks PlusD y consulta los documentos originales.</p>
+      <p class="scope" data-i18n="scope">Archivo público</p>
+      <h1 id="titulo" data-i18n="title">Explora WikiLeaks</h1>
+      <p class="description" data-i18n="description">Busca por tema, país o documento. Lee un resumen y abre las fuentes originales.</p>
     </section>
 
-    <div class="modes" role="group" aria-label="Modo de consulta">
-      <button type="button" aria-controls="modo-buscar" aria-pressed="true">Buscar documentos</button>
-      <button type="button" aria-controls="modo-chat" aria-pressed="false">Preguntar a WikiAI</button>
-      <button type="button" aria-controls="modo-web" aria-pressed="false">Buscar en WikiLeaks</button>
+    <div class="modes" role="group" aria-label="Modo de consulta" data-i18n-label="mode">
+      <button type="button" aria-controls="modo-web" aria-pressed="true" data-i18n="web">Buscar en WikiLeaks</button>
+      <button type="button" aria-controls="modo-buscar" aria-pressed="false" data-i18n="local">Colección Costa Rica</button>
+      <button type="button" aria-controls="modo-chat" aria-pressed="false" data-i18n="ask">Consultar la colección</button>
     </div>
 
-    <section id="modo-buscar" aria-label="Buscar documentos">
+    <section id="modo-buscar" aria-label="Buscar documentos" data-i18n-label="local" hidden>
       <form id="buscador" role="search">
-        <label class="sr-only" for="consulta">Buscar en los documentos</label>
+        <label class="sr-only" for="consulta" data-i18n="local">Buscar en los documentos</label>
         <div class="query">
-          <input id="consulta" name="q" type="search" placeholder="Tema, país o número de cable" required>
-          <button class="action">Buscar</button>
+          <input id="consulta" name="q" type="search" placeholder="Tema, país o número de cable" data-i18n-placeholder="query" required>
+          <button class="action" data-i18n="search">Buscar</button>
         </div>
       </form>
       <div class="suggestions" aria-label="Búsquedas sugeridas">
-        <span>Prueba</span>
+        <span data-i18n="try">Prueba</span>
         <button type="button" data-query="CAFTA">CAFTA</button>
         <button type="button" data-query="Costa Rica China">Costa Rica y China</button>
         <button type="button" data-query="08SANJOSE745_a">08SANJOSE745_a</button>
@@ -47,12 +60,12 @@
       <ul id="resultados" class="results"></ul>
     </section>
 
-    <section id="modo-chat" aria-label="Preguntar a WikiAI" hidden>
+    <section id="modo-chat" aria-label="Preguntar a WikiAI" data-i18n-label="ask" hidden>
       <form id="chat" data-chat>
-        <label class="sr-only" for="pregunta">Pregunta para WikiAI</label>
+        <label class="sr-only" for="pregunta" data-i18n="ask">Pregunta para WikiAI</label>
         <div class="query">
-          <input id="pregunta" name="question" placeholder="¿Qué fallo retrasó el CAFTA?" maxlength="500" required>
-          <button class="action">Preguntar</button>
+          <input id="pregunta" name="question" placeholder="Escribe tu pregunta" data-i18n-placeholder="question" maxlength="500" required>
+          <button class="action" data-i18n="submitQuestion">Preguntar</button>
         </div>
       </form>
       <div class="answer">
@@ -61,24 +74,24 @@
       </div>
     </section>
 
-    <section id="modo-web" aria-label="Buscar en WikiLeaks" hidden>
+    <section id="modo-web" aria-label="Buscar en WikiLeaks" data-i18n-label="web">
       <form data-chat data-mode="wikileaks">
-        <label class="sr-only" for="consulta-web">Buscar en WikiLeaks</label>
+        <label class="sr-only" for="consulta-web" data-i18n="web">Buscar en WikiLeaks</label>
         <div class="query">
-          <input id="consulta-web" name="question" placeholder="Tema o número de cable" maxlength="500" required>
-          <button class="action">Buscar</button>
+          <input id="consulta-web" name="question" placeholder="Tema, país o número de documento" data-i18n-placeholder="query" maxlength="500" required>
+          <button class="action" data-i18n="search">Buscar</button>
         </div>
       </form>
       <div class="answer">
         <p role="status"></p>
-        <h2 class="related-heading" hidden>Documentos relacionados</h2>
+        <h2 class="related-heading" data-i18n="related" hidden>Documentos relacionados</h2>
         <ul class="sources" aria-label="Fuentes de WikiLeaks"></ul>
       </div>
     </section>
 
     <footer>
       <details>
-        <summary>Documentos ficticios de prueba</summary>
+        <summary data-i18n="fixtures">Documentos ficticios de prueba</summary>
         <ul>
           <li><a href="biblioteca.html">Biblioteca de Puerto Claro</a></li>
           <li><a href="taller.html">Taller de lectura</a></li>

@@ -35,6 +35,8 @@ button:disabled { cursor: wait; opacity: .65; }
   text-decoration: none;
 }
 .brand span { color: #427b63; }
+.header-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .65rem; }
+#idioma { max-width: 100%; font: inherit; font-size: .875rem; padding: .35rem; border: 1px solid var(--line); border-radius: .4rem; color: var(--ink); background: var(--surface); }
 .collection { font-size: .875rem; text-underline-offset: .22em; }
 
 main {

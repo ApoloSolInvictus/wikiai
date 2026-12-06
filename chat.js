@@ -12,11 +12,11 @@ for (const chatForm of document.querySelectorAll('[data-chat]')) {
     const relatedHeading = chatForm.parentElement.querySelector('.related-heading');
     if (relatedHeading) relatedHeading.hidden = true;
     if (!question) {
-      reply.textContent = 'Escribe una pregunta.';
+      reply.textContent = wikiText('emptyQuestion');
       return;
     }
     askButton.disabled = true;
-    reply.textContent = mode === 'wikileaks' ? 'Buscando en WikiLeaks…' : 'Consultando los documentos…';
+    reply.textContent = mode === 'wikileaks' ? wikiText('pendingWeb') : wikiText('pendingChat');
     try {
       const response = await fetch('./api/chat', {
         method: 'POST',
@@ -25,14 +25,14 @@ for (const chatForm of document.querySelectorAll('[data-chat]')) {
       });
       const data = await response.json();
       if (!response.ok) {
-        reply.textContent = data.error || 'La consulta no está disponible en este momento.';
+        reply.textContent = wikiText('unavailable');
         return;
       }
       const urls = new Set(data.sources.map(source => source.url));
       const answer = mode === 'wikileaks'
         ? data.answer.replace(/\s*\(\[[^\]\n]+\]\((https:\/\/[^\s)]+)\)\)/g, (citation, url) => urls.has(url) ? '' : citation)
         : data.answer;
-      reply.textContent = data.noSources ? 'No se encontró el documento ni una fuente relacionada en WikiLeaks.' : (answer || 'No se verificó una coincidencia exacta. Puedes consultar estos documentos relacionados.');
+      reply.textContent = data.noSources ? wikiText('noSources') : (answer || wikiText('noExact'));
       if (relatedHeading) relatedHeading.hidden = !data.related;
       for (const source of data.sources) {
         const item = document.createElement('li');
@@ -43,7 +43,7 @@ for (const chatForm of document.querySelectorAll('[data-chat]')) {
         citations.append(item);
       }
     } catch {
-      reply.textContent = 'La consulta no está disponible en este momento.';
+      reply.textContent = wikiText('unavailable');
     } finally {
       askButton.disabled = false;
     }
