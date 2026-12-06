@@ -6,6 +6,7 @@
   <title>WikiAI · Puerto Claro</title>
   <link rel="stylesheet" href="busqueda.css">
   <script src="busqueda.js" defer></script>
+  <script src="chat.js" defer></script>
 </head>
 <body>
   <main>
@@ -22,6 +23,15 @@
     </form>
     <p id="estado" role="status"></p>
     <ul id="resultados"></ul>
+    <form id="chat">
+      <label for="pregunta">Preguntar a WikiAI</label>
+      <div class="search">
+        <input id="pregunta" name="question" placeholder="Ej. ¿Cuándo es el taller?" maxlength="500" required>
+        <button>Preguntar</button>
+      </div>
+    </form>
+    <p id="respuesta" role="status"></p>
+    <ul id="fuentes" aria-label="Fuentes de la respuesta"></ul>
     <details>
       <summary>Ver los cuatro documentos</summary>
       <ul>
