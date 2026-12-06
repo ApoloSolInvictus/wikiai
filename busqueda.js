@@ -1,4 +1,4 @@
-const form = document.querySelector('form');
+const form = document.querySelector('#buscador');
 const input = document.querySelector('#consulta');
 const status = document.querySelector('#estado');
 const results = document.querySelector('#resultados');
@@ -28,13 +28,13 @@ form.addEventListener('submit', async event => {
       link.href = match.url;
       link.textContent = match.title;
       snippet.textContent = match.text;
-      item.append(link);
       if (match.collection) {
         const metadata = document.createElement('p');
-        metadata.textContent = match.collection + ' · ' + match.date + ' · Resumen';
+        metadata.className = 'metadata';
+        metadata.textContent = [match.collection, match.id, match.date].filter(Boolean).join(' · ');
         item.append(metadata);
       }
-      item.append(snippet);
+      item.append(link, snippet);
       results.append(item);
     }
     status.textContent = matches.length

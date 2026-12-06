@@ -3,45 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WikiAI · Puerto Claro</title>
+  <meta name="description" content="Busca documentos de WikiLeaks PlusD sobre Costa Rica y consulta sus fuentes originales.">
+  <title>WikiAI · Buscador documental</title>
   <link rel="stylesheet" href="busqueda.css">
   <script src="buscar.js" defer></script>
   <script src="busqueda.js" defer></script>
   <script src="chat.js" defer></script>
+  <script src="interfaz.js" defer></script>
 </head>
 <body>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="WikiAI, inicio">Wiki<span>AI</span></a>
+    <a class="collection" href="https://wikileaks.org/plusd/">Colección PlusD ↗</a>
+  </header>
   <main>
-    <header>
-      <p class="collection">WikiLeaks PlusD · Muestra de Costa Rica</p>
-      <h1>WikiAI</h1>
-    </header>
-    <form role="search">
-      <label for="consulta">Buscar en los documentos</label>
-      <div class="search">
-        <input id="consulta" name="q" type="search" placeholder="Ej. relaciones de Costa Rica con China" required>
-        <button>Buscar</button>
+    <section class="intro" aria-labelledby="titulo">
+      <p class="scope">Archivo diplomático · Costa Rica</p>
+      <h1 id="titulo">Busca en los cables diplomáticos</h1>
+      <p class="description">Explora una muestra de WikiLeaks PlusD y consulta los documentos originales.</p>
+    </section>
+
+    <div class="modes" role="group" aria-label="Modo de consulta">
+      <button type="button" aria-controls="modo-buscar" aria-pressed="true">Buscar documentos</button>
+      <button type="button" aria-controls="modo-chat" aria-pressed="false">Preguntar a WikiAI</button>
+    </div>
+
+    <section id="modo-buscar" aria-label="Buscar documentos">
+      <form id="buscador" role="search">
+        <label class="sr-only" for="consulta">Buscar en los documentos</label>
+        <div class="query">
+          <input id="consulta" name="q" type="search" placeholder="Tema, país o número de cable" required>
+          <button class="action">Buscar</button>
+        </div>
+      </form>
+      <div class="suggestions" aria-label="Búsquedas sugeridas">
+        <span>Prueba</span>
+        <button type="button" data-query="CAFTA">CAFTA</button>
+        <button type="button" data-query="Costa Rica China">Costa Rica y China</button>
+        <button type="button" data-query="08SANJOSE745_a">08SANJOSE745_a</button>
       </div>
-    </form>
-    <p id="estado" role="status"></p>
-    <ul id="resultados"></ul>
-    <form id="chat">
-      <label for="pregunta">Preguntar a WikiAI</label>
-      <div class="search">
-        <input id="pregunta" name="question" placeholder="Ej. ¿Cuándo reconoció Costa Rica a China?" maxlength="500" required>
-        <button>Preguntar</button>
+      <p id="estado" class="status" role="status"></p>
+      <ul id="resultados" class="results"></ul>
+    </section>
+
+    <section id="modo-chat" aria-label="Preguntar a WikiAI" hidden>
+      <form id="chat">
+        <label class="sr-only" for="pregunta">Pregunta para WikiAI</label>
+        <div class="query">
+          <input id="pregunta" name="question" placeholder="¿Qué fallo retrasó el CAFTA?" maxlength="500" required>
+          <button class="action">Preguntar</button>
+        </div>
+      </form>
+      <div class="answer">
+        <p id="respuesta" role="status"></p>
+        <ul id="fuentes" aria-label="Fuentes de la respuesta"></ul>
       </div>
-    </form>
-    <p id="respuesta" role="status"></p>
-    <ul id="fuentes" aria-label="Fuentes de la respuesta"></ul>
-    <details>
-      <summary>Ver documentos ficticios de Puerto Claro</summary>
-      <ul>
-        <li><a href="biblioteca.html">Biblioteca de Puerto Claro</a></li>
-        <li><a href="taller.html">Taller de lectura</a></li>
-        <li><a href="transporte.html">Transporte de Puerto Claro</a></li>
-        <li><a href="presupuesto.html">Presupuesto cultural 2026</a></li>
-      </ul>
-    </details>
+    </section>
+
+    <footer>
+      <details>
+        <summary>Documentos ficticios de prueba</summary>
+        <ul>
+          <li><a href="biblioteca.html">Biblioteca de Puerto Claro</a></li>
+          <li><a href="taller.html">Taller de lectura</a></li>
+          <li><a href="transporte.html">Transporte de Puerto Claro</a></li>
+          <li><a href="presupuesto.html">Presupuesto cultural 2026</a></li>
+        </ul>
+      </details>
+    </footer>
   </main>
 </body>
 </html>
